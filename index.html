@@ -16,6 +16,7 @@ body{margin:0;font-family:Heebo,system-ui,sans-serif;color:var(--ink);background
 a{color:inherit}
 .wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,18px)}
 html[lang=he] .ru,html[lang=ru] .he{display:none}
+/* header */
 header{position:sticky;top:0;z-index:20;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--navy);font-size:19px;letter-spacing:.2px}
@@ -33,6 +34,7 @@ nav.links a:hover{color:var(--navy)}
 .btn.ghost{border-color:#ffffff66;color:#fff}
 .btn.wa{background:#1fa855;color:#fff}
 @media(max-width:860px){nav.links{display:none}}
+/* hero */
 .hero{background:linear-gradient(90deg,#0d2b45f2 0%,#0d2b45d9 45%,#0d2b4566 100%),url(hero.jpg) center/cover no-repeat;color:#fff;overflow:hidden}
 html[dir=rtl] .hero{background:linear-gradient(270deg,#0d2b45f2 0%,#0d2b45d9 45%,#0d2b4566 100%),url(hero.jpg) center/cover no-repeat}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center;padding-top:96px;padding-bottom:104px}
@@ -44,7 +46,9 @@ h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12;margin:0 0 16px;font-weight
 .gases{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
 .gas{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:#ffffff12;border:1px solid #ffffff22;padding:6px 12px;border-radius:8px}
 .dot{width:12px;height:12px;border-radius:50%;border:1px solid #ffffff55}
-@media(max-width:860px){.hero .wrap{padding-top:40px}}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.hero svg{max-width:460px;margin:0 auto}}
+/* trust strip */
 .strip{border-bottom:1px solid var(--line);background:var(--bg)}
 .strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
 .strip div{padding:22px 12px;text-align:center;border-inline-start:1px solid var(--line)}
@@ -52,6 +56,7 @@ h1{font-size:clamp(32px,4.6vw,52px);line-height:1.12;margin:0 0 16px;font-weight
 .strip b{display:block;font-size:17px;color:var(--navy)}
 .strip span{font-size:14px;color:var(--soft)}
 @media(max-width:700px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){border-inline-start:0}}
+/* sections */
 section.band{padding:84px 0}
 .kicker{color:var(--teal);font-weight:700;font-size:14px;letter-spacing:.5px;margin:0 0 8px}
 h2{font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0 0 14px;color:var(--navy)}
@@ -63,12 +68,14 @@ h2{font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0 0 14px;color:var(--na
 .card h3{margin:0 0 8px;font-size:19px;color:var(--navy)}
 .card p{margin:0;color:var(--soft);font-size:15px}
 .alt{background:var(--bg)}
+/* systems */
 .sys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .sys div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 14px;text-align:center}
 .sys .bar2{height:8px;border-radius:4px;margin-bottom:12px}
 .sys b{display:block;color:var(--navy)}
 .sys span{font-size:13px;color:var(--soft)}
 @media(max-width:860px){.sys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* steps */
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:26px 22px;border-top:3px solid var(--teal);background:#fff;border-radius:0 0 12px 12px;box-shadow:0 1px 0 var(--line)}
 .steps li::before{content:counter(s,decimal-leading-zero);font-weight:800;font-size:28px;color:#c7d3dd;display:block;margin-bottom:6px}
@@ -76,6 +83,7 @@ h2{font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0 0 14px;color:var(--na
 .steps p{margin:0;color:var(--soft);font-size:15px}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.steps{grid-template-columns:1fr}}
+/* why */
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .checks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .checks li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
@@ -84,11 +92,13 @@ h2{font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0 0 14px;color:var(--na
 .panel h3{margin:0 0 10px;color:#fff;font-size:22px}
 .panel p{margin:0 0 18px;color:#b9c8d6}
 @media(max-width:860px){.why{grid-template-columns:1fr}}
+/* who */
 .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .who div{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}
 .who b{display:block;color:var(--navy);margin-bottom:6px;font-size:17px}
 .who span{color:var(--soft);font-size:15px}
 @media(max-width:760px){.who{grid-template-columns:1fr}}
+/* contact */
 .contact{background:linear-gradient(160deg,var(--navy),#0a2236);color:#fff}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .contact h2{color:#fff}
@@ -110,12 +120,14 @@ footer{background:#081b2b;color:#8ea3b6;font-size:14px;text-align:center;padding
 .fab{position:fixed;inset-inline-end:16px;bottom:16px;z-index:30;display:none;box-shadow:0 6px 20px #0005}
 @media(max-width:760px){.fab{display:inline-flex}}
 </style>
+<link rel="icon" href="logo.jpg">
+<meta property="og:image" content="https://kyzbmich.github.io/medical-gas/logo.jpg">
 </head>
 <body>
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#0d2b45"/><path d="M9 17h16M17 9v16" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="17" r="4" fill="#0f8b8d"/></svg>
+      <img src="logo.jpg" width="44" height="44" alt="VK-Medical Gas" style="border-radius:50%;box-shadow:0 0 10px #2fd6d055">
       <span>VK-Medical Gas<small><span class="he">צנרת גזים רפואיים</span><span class="ru">Медицинские газы</span></small></span>
     </a>
     <nav class="links">
@@ -211,7 +223,7 @@ footer{background:#081b2b;color:#8ea3b6;font-size:14px;text-align:center;padding
   </div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <p class="kicker"><span class="he">למי זה מתאים</span><span class="ru">Для кого</span></p>
   <h2><span class="he">עם מי אנחנו עובדים</span><span class="ru">С кем мы работаем</span></h2>
   <div class="who">
